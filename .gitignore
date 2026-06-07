@@ -1,8 +1,8 @@
 bin/
 obj/
 .vs/
-*.user
 *.suo
+*.user
 *.log
 .DS_Store
 Thumbs.db
