@@ -128,4 +128,5 @@ public class LabAssignment : IGradable
         // 70% functionality, 30% code quality 
         return (FunctionalityScore * 0.7m) + (CodeQualityScore * 0.3m); 
     } 
-} 
+
+}

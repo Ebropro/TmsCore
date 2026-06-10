@@ -16,9 +16,11 @@ public class EnrollmentService
 
             throw new CapacityReachedException(course.Code);
         
-        //if (course.Capacity <= 0)
-         //throw new InvalidOperationException("System constraint: Capacity must be greater than zero.");
+        if (course.Capacity <= 0)
+         throw new InvalidOperationException("System constraint: Capacity must be greater than zero.");
 
+
+         // TODO 2: Use a switch expression on student.GPA to classify academic standing:
             string standing = student.GPA switch
         {
             >= 3.5m => "Honors",
@@ -28,49 +30,15 @@ public class EnrollmentService
 
         Console.WriteLine($"{student.Name} is in {standing}.");
         course.EnrolledCount++;
+        //TODO 3: Return a new EnrollmentRecord with student.Id, course.Code,
 
          return new EnrollmentRecord(student.Id, course.Code, DateTime.UtcNow);
     }
 }
 
 
-
-public class EnrollmentsService
-{
-    public Action<Student>? EnrollmentCompleted;
-
-    public void FinalizeEnrollment(Student student)
-    {
-        Console.WriteLine("Persisting to database...");
-
-        EnrollmentCompleted?.Invoke(student);
-    }
-}
     
-
 
         
         
-        // =========================
-        // TODO 2: GPA CLASSIFICATION
-        // ========================
-
-        // =========================
-        // IMPORTANT BUSINESS RULE
-        // =========================
-        // course.EnrolledCount++;
-        
-
-        // =========================
-        // TODO 3: RETURN RECORD
-        // =========================
-
-//         return new EnrollmentRecord(
-//             student.Id,
-//             course.Code,
-//             DateTime.UtcNow
-//         );
-//     }
-// }
-    
-    
+  
