@@ -18,6 +18,10 @@ public class EnrollmentService
         
         //if (course.Capacity <= 0)
          //throw new InvalidOperationException("System constraint: Capacity must be greater than zero.");
+             
+           // =========================
+           // TODO 2: GPA CLASSIFICATION
+           // ========================
 
             string standing = student.GPA switch
         {
@@ -29,6 +33,10 @@ public class EnrollmentService
         Console.WriteLine($"{student.Name} is in {standing}.");
         course.EnrolledCount++;
 
+
+        // =========================
+        // TODO 3: RETURN RECORD
+        // =========================
          return new EnrollmentRecord(student.Id, course.Code, DateTime.UtcNow);
     }
 }
@@ -51,26 +59,7 @@ public class EnrollmentsService
 
         
         
-        // =========================
-        // TODO 2: GPA CLASSIFICATION
-        // ========================
+       
 
-        // =========================
-        // IMPORTANT BUSINESS RULE
-        // =========================
-        // course.EnrolledCount++;
         
-
-        // =========================
-        // TODO 3: RETURN RECORD
-        // =========================
-
-//         return new EnrollmentRecord(
-//             student.Id,
-//             course.Code,
-//             DateTime.UtcNow
-//         );
-//     }
-// }
-    
     

@@ -208,7 +208,6 @@ string[] frontendCourses = ["TypeScript", "Angular"];
 string[] allCourses =[..backendCourses, ..frontendCourses, "Capstone"];
 
 Console.WriteLine($"\nFull curriculum: {string.Join(", ", allCourses)}\n");
-
 //M1-3: Async and Resilience
 
 // THE WRONG WAY: Blocking with Thread.Sleep 
